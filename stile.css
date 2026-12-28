@@ -1,0 +1,73 @@
+:root { --inchiostro: #1d1a26; }
+* { box-sizing: border-box; margin: 0; -webkit-tap-highlight-color: transparent; }
+html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
+body {
+  position: fixed; inset: 0;
+  font-family: ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
+  color: var(--inchiostro); background: #ffc629;
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: none;
+}
+body[data-stato=accesa] { background: #ff8a1f; }
+body[data-stato=scoppiata] { background: #d92b1c; color: #fff; }
+
+button { font: inherit; color: inherit; border: 0; background: none; padding: 0; touch-action: none; }
+button:focus-visible { outline: 4px solid var(--inchiostro); outline-offset: 4px; border-radius: 24px; }
+
+main {
+  height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+  padding: calc(env(safe-area-inset-top) + 64px) 20px calc(env(safe-area-inset-bottom) + 24px);
+  text-align: center;
+}
+#bomba, #bum { display: block; }
+#bomba svg { display: block; width: min(76vw, 48vh); height: auto; overflow: visible; }
+#bum svg { display: block; width: min(94vw, 66vh); height: auto; }
+#bum text { font-weight: 900; font-size: 84px; fill: #d92b1c; stroke: var(--inchiostro); stroke-width: 10px; paint-order: stroke; stroke-linejoin: round; }
+#testo { font-size: 26px; font-weight: 800; line-height: 1.2; max-width: 15em; text-wrap: balance; }
+#volume { font-size: 16px; font-weight: 600; max-width: 20em; text-wrap: balance; }
+
+.ombra { fill: #1d1a26; opacity: .18; }
+.miccia { fill: none; stroke: var(--inchiostro); stroke-width: 15; stroke-linecap: round; }
+.trama { fill: none; stroke: #fff3d1; stroke-width: 8; stroke-linecap: round; stroke-dasharray: 9 5; }
+.corpo { transform-origin: 140px 312px; }
+.scintilla { display: none; transform-origin: 256px 61px; }
+
+#riaccendi {
+  min-height: 60px; padding: 0 40px; border-radius: 30px;
+  font-size: 22px; font-weight: 800; background: #ffc629; color: var(--inchiostro); transition: opacity .2s;
+}
+#riaccendi:disabled { opacity: 0; }
+#riaccendi:active { transform: scale(.97); }
+
+/* in alto al centro: è il punto che si tocca meno passandosi il telefono */
+#spegni {
+  position: absolute; z-index: 1; top: calc(env(safe-area-inset-top) + 12px); left: 50%; transform: translateX(-50%);
+  min-height: 44px; padding: 0 20px; border-radius: 22px; overflow: hidden; white-space: nowrap;
+  font-size: 15px; font-weight: 700; background: rgb(29 26 38 / .14);
+}
+#spegni span { position: relative; }
+#spegni::before { content: ""; position: absolute; inset: 0; background: #fff; transform: scaleX(0); transform-origin: left; }
+#spegni.premuto::before { transform: scaleX(1); transition: transform 2s linear; }
+
+/* cosa si vede in ogni momento */
+body:not([data-stato=accesa]) #spegni,
+body:not([data-stato=ferma]) #volume,
+body:not([data-stato=scoppiata]) :is(#bum, #riaccendi),
+body[data-stato=scoppiata] #bomba { display: none; }
+
+/* bomba accesa: movimento sempre uguale, nessun indizio su quanto manca */
+body[data-stato=accesa] .scintilla { display: block; animation: scintilla .5s steps(2) infinite; }
+body[data-stato=accesa] .corpo { animation: dondola 1s ease-in-out infinite; }
+@keyframes scintilla { 50% { transform: rotate(22deg) scale(.8); } }
+@keyframes dondola { 0%, 100% { transform: rotate(-2.5deg); } 50% { transform: rotate(2.5deg); } }
+body[data-stato=scoppiata] #bum { animation: botto .45s cubic-bezier(.2, 1.6, .4, 1); }
+@keyframes botto { from { transform: scale(.2) rotate(-12deg); } }
+
+/* telefono girato in orizzontale mentre ce lo si passa */
+@media (orientation: landscape) and (max-height: 500px) {
+  main { gap: 8px; padding-top: 60px; padding-bottom: 12px; }
+  #bomba svg { width: 46vh; }
+  #bum svg { width: 58vh; }
+  #testo { font-size: 22px; }
+  #riaccendi { min-height: 48px; }
+}
+@media (prefers-reduced-motion: reduce) { .corpo, .scintilla, #bum { animation: none !important; } }

@@ -1,0 +1,14 @@
+{
+  "name": "Bomba",
+  "short_name": "Bomba",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffc629",
+  "theme_color": "#ffc629",
+  "icons": [
+    { "src": "icona.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "icona-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "icona-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

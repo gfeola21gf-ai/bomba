@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Bomba</title>
+<meta name="theme-color" content="#ffc629">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Bomba">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icona.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icona-180.png">
+<link rel="stylesheet" href="stile.css">
+</head>
+<body data-stato="ferma">
+<button id="spegni" type="button"><span>Tieni premuto per spegnere</span></button>
+
+<main>
+  <button id="bomba" type="button" aria-label="Accendi la bomba">
+    <svg viewBox="0 0 300 330" aria-hidden="true">
+      <ellipse class="ombra" cx="142" cy="318" rx="92" ry="9"/>
+      <g class="corpo">
+        <path class="miccia" d="M196 92C212 52 238 40 256 58"/>
+        <path class="trama" d="M196 92C212 52 238 40 256 58"/>
+        <g class="scintilla">
+          <path fill="#fff" d="M256 20l8 22 21-10-10 21 22 8-22 8 10 21-21-10-8 22-8-22-21 10 10-21-22-8 22-8-10-21 21 10z"/>
+          <circle cx="256" cy="61" r="13" fill="#e8321e"/>
+        </g>
+        <circle cx="140" cy="198" r="114" fill="#1d1a26"/>
+        <rect x="166" y="78" width="58" height="36" rx="7" transform="rotate(27 195 96)" fill="#1d1a26"/>
+        <rect x="170" y="82" width="50" height="9" rx="4" transform="rotate(27 195 96)" fill="#4b4560"/>
+        <path d="M58 192a84 84 0 0 1 52-72" fill="none" stroke="#fff" stroke-width="15" stroke-linecap="round"/>
+        <circle cx="60" cy="222" r="8" fill="#fff"/>
+      </g>
+    </svg>
+  </button>
+
+  <div id="bum" aria-hidden="true">
+    <svg viewBox="0 0 400 340">
+      <path fill="#1d1a26" d="M200 6l31 65 60-47-4 72 84-18-49 58 76 34-76 27 46 62-79-20 3 76-62-49-31 68-31-66-61 47 3-76-81 20 47-62L2 170l75-34-49-58 84 18-4-72 61 47z"/>
+      <path fill="#ffc629" d="M200 44l24 57 46-33-4 56 62-10-37 42 55 20-55 18 35 44-59-12 3 55-47-36-23 50-23-49-47 35 3-55-60 12 36-44-56-18 56-20-37-42 62 10-4-56 47 33z"/>
+      <text x="200" y="199" text-anchor="middle">BUM!</text>
+    </svg>
+  </div>
+
+  <p id="testo" role="status">Tocca la bomba per accenderla</p>
+  <p id="volume">Alza il volume: il ticchettio deve sentirsi bene.</p>
+  <button id="riaccendi" type="button">Riaccendi</button>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
